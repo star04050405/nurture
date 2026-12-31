@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>nurture. 把自己养好 · 孙俪首部生活随笔</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FAF5EC">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:Georgia,"Noto Serif SC","Songti SC",serif;background:#FAF5EC;color:#3A3630;line-height:2.0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:620px;margin:0 auto;padding:0 18px 80px}
+.hero{padding:38px 0 6px;text-align:center}
+.book{font-size:2.4rem}
+.spot{font-size:.6rem;letter-spacing:.35em;color:#8A9382;font-family:Courier New,monospace;margin-top:8px}
+h1{font-size:2.3rem;font-weight:800;letter-spacing:-.02em;margin:8px 0 0;color:#3A3630}
+h1 b{color:#5C6B57}
+.title{font-style:italic;font-size:.92rem;color:#5C6B57;margin-top:4px}
+.sub{font-size:.68rem;color:#8A9382}
+.div{width:52px;height:2px;background:linear-gradient(90deg,#5C6B57,#D98E4A);margin:13px auto 0}
+.intro{background:#FFFDF6;border:1.5px solid #E7DFCB;border-radius:20px;padding:18px 20px;margin-top:18px}
+.intro p{font-size:.78rem;line-height:2.1}
+.intro .em{font-size:.84rem;font-weight:700;color:#5C6B57}
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+.fw{background:#FFFDF6;border:1.5px solid #E7DFCB;border-radius:14px;padding:10px 4px;text-align:center}
+.fw .bi{font-size:1.3rem}
+.fw .tt{font-size:.7rem;font-weight:800;margin-top:3px;color:#3A3630}
+.sec{margin-top:28px}
+.sec h2{font-size:1.05rem;font-weight:800;display:flex;align-items:baseline;gap:10px;color:#3A3630}
+.sec h2 .n{font-family:Courier New,monospace;font-size:.62rem;color:#5C6B57;letter-spacing:.2em}
+.sec .lead{font-size:.7rem;color:#8A9382;margin:5px 0 12px;line-height:1.9}
+.mlist .mcard{background:#FFFDF6;border:1.5px solid #E7DFCB;border-radius:14px;padding:13px 16px;margin-top:9px;cursor:pointer}
+.mlist .mcard h3{font-size:.84rem;font-weight:800;color:#3A3630}
+.mlist .mcard h3 i{font-style:normal;font-size:.6rem;color:#D98E4A;margin-left:8px;font-family:Courier New,monospace}
+.mlist .mcard .md{display:none;font-size:.72rem;color:#5B5648;margin-top:6px;line-height:2.0}
+.mlist .mcard.open{border-color:#5C6B57;background:#FBF7EE}
+.mlist .mcard.open .md{display:block}
+/* 手账 */
+.journal{background:#FFFDF6;border:2px solid #E7DFCB;border-radius:20px;padding:18px;margin-top:12px;position:relative}
+.journal::before{content:"72 页手账 · 网页版";position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#D98E4A;color:#FFFDF6;font-size:.6rem;font-weight:800;padding:3px 14px;border-radius:99px;letter-spacing:.1em;font-family:Courier New,monospace}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.ck{display:flex;align-items:center;gap:9px;background:#FBF7EE;border:1.5px solid #E7DFCB;border-radius:12px;padding:11px 13px;cursor:pointer;transition:.15s}
+.ck .bi{font-size:1.2rem}
+.ck .tt{font-size:.76rem;font-weight:700;color:#3A3630;flex:1}
+.ck .ball{width:26px;height:26px;border-radius:50%;border:2px solid #D98E4A;display:flex;align-items:center;justify-content:center;font-size:.72rem;color:#D98E4A;flex-shrink:0}
+.ck.on{background:#EFF2EA;border-color:#5C6B57}
+.ck.on .ball{background:#5C6B57;border-color:#5C6B57;color:#FFF}
+.note{width:100%;font-family:inherit;font-size:16px;border:1.5px solid #E7DFCB;border-radius:12px;padding:11px 13px;background:#FFFEFA;color:#3A3630;outline:none;margin-top:12px}
+.note:focus{border-color:#5C6B57}
+.saveb{border:none;background:#5C6B57;color:#FAF5EC;font-family:inherit;font-size:.76rem;font-weight:800;border-radius:99px;padding:12px 26px;margin-top:12px;cursor:pointer;width:100%}
+.hist{margin-top:14px}
+.hist .hd{font-size:.62rem;color:#8A9382;font-family:Courier New,monospace;margin-top:10px}
+.hist .hrow{font-size:.72rem;color:#5B5648;padding:7px 0;border-bottom:1px dashed #E7DFCB}
+.hist .hrow b{color:#5C6B57}
+/* 金句 */
+.quotes .q{border-left:3px solid #D98E4A;padding:8px 0 8px 14px;margin-top:13px}
+.quotes .q .qz{font-size:.82rem;font-weight:700;color:#3A3630;line-height:2.0}
+.quotes .q .qs{font-size:.6rem;color:#8A9382;margin-top:3px;font-family:Courier New,monospace}
+/* 三步 */
+.steps{counter-reset:st;margin-top:10px}
+.steps .step{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed #E7DFCB}
+.steps .step b{font-family:Courier New,monospace;color:#D98E4A;font-size:1rem}
+.steps .step div{font-size:.74rem;color:#5B5648;line-height:2.0}
+.foot{text-align:center;padding:24px 0 0;border-top:1.5px solid #E7DFCB;margin-top:32px}
+.foot p{font-size:.56rem;color:#8A9382;line-height:2.2}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(12px);background:#5C6B57;color:#FAF5EC;font-size:.74rem;font-weight:700;padding:9px 18px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;z-index:99;font-family:-apple-system,"PingFang SC",sans-serif}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="hero">
+  <div class="book">🤍</div>
+  <div class="spot">SUN LI · FIRST ESSAY COLLECTION · 2026</div>
+  <h1>nurture<b>.</b> 把自己养好</h1>
+  <div class="title">Sun Li's first book of living well. · 孙俪首部生活随笔</div>
+  <div class="sub">健康 · 饮食 · 情绪 · 孩子 · 家庭 —— 「像加更版的微博」，从 2 年多的叨叨叨里长出来</div>
+  <div class="div"></div>
+  <div class="intro">
+   <p><span class="em">这本书不是明星回忆录，而是一份生活方式提案。</span></p>
+   <p>孙俪把从十几岁入行到成为两个孩子的妈妈之间的真实经验——走过的弯路、经历过的困惑、踩过的坑——整理成一套可实践的日常。她说：养好自己不是追求某种完美状态，而是<b style="color:#5C6B57">学会听懂身体发出的信号</b>。</p>
+  </div>
+  <div class="five">
+   <div class="fw"><div class="bi">🌿</div><div class="tt">健康</div></div>
+   <div class="fw"><div class="bi">🍚</div><div class="tt">饮食</div></div>
+   <div class="fw"><div class="bi">🌊</div><div class="tt">情绪</div></div>
+   <div class="fw"><div class="bi">🧒</div><div class="tt">孩子</div></div>
+   <div class="fw"><div class="bi">🏠</div><div class="tt">家庭</div></div>
+  </div>
+ </header>
+
+ <section class="sec">
+  <h2><span class="n">01 / METHODS</span>书里能立刻照做的 8 个小事</h2>
+  <div class="lead">不是考试大纲，是一个状态不错的老朋友，把自己摸索多年的节奏讲给你听。点开看细节。</div>
+  <div class="mlist" id="mlist"></div>
+ </section>
+
+ <section class="sec">
+  <h2><span class="n">02 / JOURNAL</span>随书手账 · 网页版</h2>
+  <div class="lead">随书附赠 72 页「养好自己」手账本——把书合上之后的事，落在每天的小动作上。这里就是它的网页版：每天来打一轮。</div>
+  <div class="journal">
+   <div class="checks" id="checks"></div>
+   <input class="note" id="noteIn" placeholder="今天的一句话记录（可选）……">
+   <button class="saveb" onclick="saveToday()">存下今天 · 把自己养好一点</button>
+   <div class="hist" id="hist"></div>
+  </div>
+ </section>
+
+ <section class="sec">
+  <h2><span class="n">03 / 3STEPS</span>孙俪的写书三步</h2>
+  <div class="lead">她在访谈里说的笨办法——也适合写日记、做任何想做的事。</div>
+  <div class="steps">
+   <div class="step"><b>壹</b><div><b>先录</b> —— 突然想到什么感觉，用手机语音录下来。「把自己的语言感觉录下来」。</div></div>
+   <div class="step"><b>贰</b><div><b>再编</b> —— 有时间的时候编辑那些文字，把碎的串起来。</div></div>
+   <div class="step"><b>叁</b><div><b>后手抄</b> —— 手抄一遍，看语句顺不顺。她在意字与字排得好看，因为手写有温度。</div></div>
+  </div>
+ </section>
+
+ <section class="sec">
+  <h2><span class="n">04 / QUOTES</span>书里的话</h2>
+  <div class="quotes">
+   <div class="q"><div class="qz">养好自己不是追求某种完美状态，而是学会听懂身体发出的信号。</div><div class="qs">— 樊登对谈引述</div></div>
+   <div class="q"><div class="qz">允许自己累，允许犯错，允许停下来喘口气，才是养好自己开始的样子。</div><div class="qs">— 书中金句 · 读者转述</div></div>
+   <div class="q"><div class="qz">陪你最久的人一直是你自己，别对自己太苛刻。</div><div class="qs">— 书中金句 · 读者抄录</div></div>
+   <div class="q"><div class="qz">养好自己这件事，大概也像养孩子一样，没有毕业的那天，所以我们未完待续。</div><div class="qs">— 樊登直播收尾引用 · 全场金句</div></div>
+  </div>
+ </section>
+
+ <div class="foot">
+  <p>《把自己养好》孙俪 著 · 北京联合出版公司 · 2026 年 11 月 · 11 万字 · 68 元<br>随书附赠 72 页手账本与手写祝福书签 · 2026-12-14 帆书直播首发 · 20 万人在线 · 单场 7 万册<br>nurture. 阅读伴读与手账站 · 导读为公开报道整理 · 记录保存在本机 · 非官方</p>
+ </div>
+</div>
+<div id="toast"></div>
+<script>
+var KEY='nurture_v1';
+var D={days:{}};
+try{D=JSON.parse(localStorage.getItem(KEY))||D}catch(e){}
+if(!D.days)D.days={};
+function $(i){return document.getElementById(i)}
+function save(){localStorage.setItem(KEY,JSON.stringify(D))}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1700)}
+var TODAY=(function(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+/* 8 个方法卡 */
+var MET=[
+['分辨「真饿」和「嘴馋」','EAT','嘴馋是突然想吃某一样东西，真饿是什么都能吃。先喝口水等十分钟，再决定要不要吃——把决定权还给身体。'],
+['吃饭顺序：菜 → 蛋白质 → 主食','ORDER','先吃菜，再吃蛋白质和主食。她相信「大道至简」——什么都可以吃，重点是量与结构，而不是把自己逼到极端节食。'],
+['211 餐盘','211','蔬菜占半个盘，蛋白质和主食各占四分之一。不数卡路里，只看盘子的结构——一眼就能校准的一餐。'],
+['适度控盐','SALT','口味做减法，不是戒掉，是淡一点。身体的账，是每天一点点攒出来的。'],
+['泡脚 + 顺手梳头','FOOT','睡前泡脚，泡的时候顺手梳梳头。拍《甄嬛传》那些年，她收工回房间就是一边泡脚一边背台词。'],
+['碎片运动两分钟','MOVE','不必硬逼自己去健身房流一个半小时的汗——选让自己舒服的项目才坚持得下去，哪怕只动两分钟，也比坐着强。'],
+['床头焦虑本','PAPER','她曾一天同一时段排两三档事，每天晚上好焦虑。朋友的方子：把所有行程和焦虑的事落到本子上，睡前放床头——想到什么写下来，明天再想，不带进睡眠。'],
+['管理期挨饿却没瘦','REAL','书里不回避这些小挫败：管理期挨了饿，体重却没动。她如实写下来——真实的路，比完美人设让人松一口气。'],
+];
+function renderM(){
+ $('mlist').innerHTML=MET.map(function(m,i){
+  return '<div class="mcard" data-i="'+i+'"><h3>'+m[0]+'<i>'+m[1]+'</i></h3><div class="md">'+m[2]+'</div></div>';
+ }).join('');
+ document.querySelectorAll('.mcard').forEach(function(c){c.onclick=function(){c.classList.toggle('open')}});
+}
+/* 手账 */
+var CK=[['moon','睡好了觉'],['bowl','好好吃了'],['heart','情绪有照顾'],['foot','泡了脚'],['comb','梳了头'],['move','动了动身体']];
+var todaySel=[];
+function renderJ(){
+ var t=D.days[TODAY]||{};
+ todaySel=t.ck||[];
+ $('checks').innerHTML=CK.map(function(c,i){
+  var on=todaySel.indexOf(i)>=0;
+  return '<div class="ck'+(on?' on':'')+'" data-i="'+i+'"><span class="bi">'+c[0]+'</span><span class="tt">'+c[1]+'</span><span class="ball">'+(on?'✓':'')+'</span></div>';
+ }).join('');
+ document.querySelectorAll('.ck').forEach(function(el){
+  el.onclick=function(){
+   var i=+el.getAttribute('data-i');
+   var k=todaySel.indexOf(i);
+   if(k>=0)todaySel.splice(k,1);else todaySel.push(i);
+   el.classList.toggle('on');
+   el.querySelector('.ball').textContent=todaySel.indexOf(i)>=0?'✓':'';
+  };
+ });
+ if(t.note)$('noteIn').value=t.note;
+ var keys=Object.keys(D.days).sort().reverse().slice(0,12);
+ $('hist').innerHTML=keys.map(function(k){
+  var d=D.days[k],n=(d.ck||[]).length;
+  return '<div class="hd">'+k.slice(5).replace('-','/')+'</div><div class="hrow"><b>'+n+' / 6</b> · '+(d.note||'（未写一句话）')+'</div>';
+ }).join('');
+}
+function saveToday(){
+ D.days[TODAY]={ck:todaySel,note:$('noteIn').value.trim().replace(/</g,'&lt;')};
+ save();renderJ();
+ toast('🌱 存好了 · 今天养了自己 '+(todaySel.length)+' 件小事');
+}
+renderM();renderJ();
+</script>
+</body>
+</html>
